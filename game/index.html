@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Ridge Rush — a top-down arcade circuit racer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- Race HUD: speed, lap, position, times, minimap. -->
+  <div id="hud" aria-label="Race dashboard">
+    <div id="hud-left">
+      <div id="hud-lap">LAP 1/3</div>
+      <div id="hud-position">6th / 6</div>
+      <div id="hud-time">0:00.000</div>
+      <div id="hud-last-lap">Last —</div>
+      <div id="hud-best-lap">Best —</div>
+    </div>
+    <div id="hud-right">
+      <div id="hud-speed">0</div>
+      <div id="hud-speed-unit">km/h</div>
+      <canvas id="minimap" width="220" height="150"></canvas>
+    </div>
+    <div id="hud-message"></div>
+    <div id="hud-offtrack" class="hidden">⚠ OFF TRACK — grass slows you down</div>
+    <div id="hud-boost" class="hidden">⚡ BOOST!</div>
+    <div id="hud-hint">↑ accelerate &nbsp; ↓ brake / reverse &nbsp; ← → steer &nbsp; P autopilot &nbsp; M sound &nbsp; R restart</div>
+  </div>
+
+  <!-- Countdown numerals. -->
+  <div id="screen-countdown" class="hidden">3</div>
+
+  <!-- Title screen. -->
+  <div id="screen-menu">
+    <h1>SUNSET RIDGE<br>RUSH</h1>
+    <p id="menu-track">Sunset Ridge Circuit</p>
+    <p id="menu-laps">3 laps · 6 cars</p>
+    <p class="menu-rules">Out-brake the pack into the hairpin, mind the oil on the
+      back straight, and ride the blue boost pads. Three laps, six cars,
+      one winner — first across the line after lap 3 takes the Grand Prix.</p>
+    <div class="menu-buttons">
+      <button id="btn-start" type="button">▶ Start race</button>
+      <button id="btn-demo" type="button">Watch demo</button>
+    </div>
+    <p class="menu-controls">Keyboard: ↑ ↓ ← → or W A S D &nbsp;·&nbsp; Enter to start &nbsp;·&nbsp; R restart &nbsp;·&nbsp; P autopilot &nbsp;·&nbsp; M sound</p>
+  </div>
+
+  <!-- Results screen. -->
+  <div id="screen-finish" class="hidden">
+    <h2 id="finish-title">🏁 Race over!</h2>
+    <div id="finish-stats"></div>
+    <div class="menu-buttons">
+      <button id="btn-restart" type="button">↻ Race again</button>
+      <button id="btn-menu" type="button">Main menu</button>
+    </div>
+    <p class="menu-controls">Press R to race again</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
